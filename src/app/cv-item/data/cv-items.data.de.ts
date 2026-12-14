@@ -205,7 +205,7 @@ Sebastians Führungsqualitäten zeigen sich besonders in seiner Verantwortung f�
   //   end: '2008-09',
   //   description: 'Regalauffüllung, -pflege, Lieferlisten-Kontrolle, Lagermanagement',
   //   link: '',
-  //   thumbnail: 'Teamwork.png',
+  //   thumbnail: 'Teamwork.svg',
   // },
   {
     title: 'n-tv Nachrichtenfernsehen GmbH & Co. KG',
@@ -227,7 +227,7 @@ export const CERTIFICATES: CvItem[] = [
     end: '2025-05-28',
     description: 'Dieses Badge zertifiziert technisches Wissen zu AWS Migratiosnkonzepten sowie Angeboten mit einem Schwerpunkt auf AWS Migration Evaluator, AWS Migration Hub und AWS Application Migration Service.',
     link: 'https://www.credly.com/badges/57dc5062-a373-40c7-9db2-9817183721cb',
-    thumbnail: 'AWS_Badge_Migration_Foundations.png',
+    thumbnail: 'AWS_Badge_Migration_Foundations.svg',
     attachment: '',
   },
   {
@@ -237,7 +237,7 @@ export const CERTIFICATES: CvItem[] = [
     end: '2025-01-28',
     description: '',
     link: 'https://verify.skilljar.com/c/nrw64kyd5cqu',
-    thumbnail: 'FinOps_Foundation_Introduction_to_FinOps.png',
+    thumbnail: 'FinOps_Foundation_Introduction_to_FinOps.svg',
     attachment: 'FinOps_certificate-nrw64kyd5cqu-1738071659.pdf',
   },
   {
@@ -284,7 +284,7 @@ export const CERTIFICATES: CvItem[] = [
     begin: '',
     end: '2011-08-31',
     description: '',
-    thumbnail: 'ETS_TOEFL_ITP.png',
+    thumbnail: 'ETS_TOEFL_ITP.svg',
     attachment: 'LTS_TOEFL ITP-Zertifikat_2011.pdf',
   },
 ];
@@ -317,7 +317,7 @@ export const EDUCATION: CvItem[] = [
   //   end: '2007-06',
   //   description: 'Gesamtnote: 1,9',
   //   link: 'https://www.mbo-berlin.de',
-  //   thumbnail: 'MBO.png',
+  //   thumbnail: 'MBO.svg',
   // },
 ];
 
@@ -370,7 +370,7 @@ export const PROJECTS: CvItem[] = [
     description: 'Dieses React-basierte Projekt bietet einen einfachen Weg verschiedene Links auf einer simplen Übersichtsseite darzustellen.',
     tags: ['React', 'Javascript', 'GitHub Actions', 'CSS', 'JetBrains WebStorm', 'AWS', 'S3', 'CloudFront', 'yarn', 'npm'],
     link: 'https://github.com/StegSchreck/uberpage',
-    thumbnail: 'UberPage_kompakt.png',
+    thumbnail: 'UberPage_kompakt.svg',
   },
   {
     title: 'Beat the Host',
@@ -391,7 +391,7 @@ export const PROJECTS: CvItem[] = [
       'Die CSV Datei ist so formatiert, dass sie problemlos in Portfolio Performance importiert werden kann.',
     tags: ['Python', 'Git', 'Selenium', 'Beautifulsoup', 'CSV', 'pip'],
     link: 'https://github.com/StegSchreck/PP-Auxmoney-Parser',
-    thumbnail: 'PP-Auxmoney-Parser.png',
+    thumbnail: 'PP-Auxmoney-Parser.svg',
   },
   {
     title: 'IS24 Price Per Area',
@@ -422,7 +422,7 @@ export const PROJECTS: CvItem[] = [
     description: 'OFM ist ein Browserspiel bei dem man den Manager eines Fußballteams spielt. Der \'OFM Helper\' hilft dem Nutzer die Daten aus den Fußballspielen, Trainingseinheiten usw. zu analysieren.',
     tags: ['Python', 'Django', 'Git', 'Selenium', 'Beautifulsoup', 'TDD', 'Docker', 'pip'],
     link: 'https://www.ofmhelper.de/',
-    thumbnail: 'OFM_Helper.png',
+    thumbnail: 'OFM_Helper.svg',
   },
   {
     title: 'GoOLAP.info',
@@ -477,7 +477,7 @@ export const VOLUNTEERING: CvItem[] = [
     description: 'Der Helferdienst (Volunteers) wurde durch den Berliner Fußball-Verband organisiert für die Länderspiele, ' +
       'sowie der DFB-Pokal-Endspiele der Männer, der Frauen, und der Junioren in Berlin.',
     link: 'https://www.dfb.de',
-    thumbnail: 'DFB_mit_Schriftzug.png',
+    thumbnail: 'DFB_mit_Schriftzug.svg',
     // positions: [
     //   {
     //     title: 'DFB-Pokal-Finale',
@@ -649,7 +649,7 @@ export const VOLUNTEERING: CvItem[] = [
     end: '2015',
     description: 'Technischer Leiter für Aufbau und Zeitmessung',
     link: 'https://www.concept2.de/indoor-rowers/indoor-regatten/dirm',
-    thumbnail: 'Concept2_DIRS.png',
+    thumbnail: 'Concept2_DIRS.svg',
   },
   {
     title: 'Ruder-Bundesliga & Rowing Champions League',
@@ -696,7 +696,7 @@ export const VOLUNTEERING: CvItem[] = [
     end: '2014-08',
     description: '',
     link: 'https://www.worldrowing.com/',
-    thumbnail: 'FISA_JWM_2014.png',
+    thumbnail: 'FISA_JWM_2014.svg',
   },
   {
     title: 'Hertha BSC',
@@ -738,8 +738,8 @@ export const VOLUNTEERING: CvItem[] = [
   {
     title: 'ULEB Euroleague Final Four 2009 Berlin',
     subtitle: 'Teambegleiter',
-    begin: '2009-05',
-    end: '2009-04',
+    begin: '2009-04',
+    end: '2009-05',
     description: 'Teambegleiter für die Basketball-Mannschaft von Montepaschi Siena (Italien)',
     link: 'https://www.euroleague.net/',
     thumbnail: 'ULEB_FinalFour_2009.png',

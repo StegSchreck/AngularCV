@@ -221,7 +221,7 @@ export const CERTIFICATES: CvItem[] = [
     end: '2025-05-28',
     description: 'Earners of this badge have developed technical knowledge on AWS migration concepts and services with a focus on AWS Migration Evaluator, AWS Migration Hub, and AWS Application Migration Service.',
     link: 'https://www.credly.com/badges/57dc5062-a373-40c7-9db2-9817183721cb',
-    thumbnail: 'AWS_Badge_Migration_Foundations.png',
+    thumbnail: 'AWS_Badge_Migration_Foundations.svg',
     attachment: '',
   },
   {
@@ -231,7 +231,7 @@ export const CERTIFICATES: CvItem[] = [
     end: '2025-01-28',
     description: '',
     link: 'https://verify.skilljar.com/c/nrw64kyd5cqu',
-    thumbnail: 'FinOps_Foundation_Introduction_to_FinOps.png',
+    thumbnail: 'FinOps_Foundation_Introduction_to_FinOps.svg',
     attachment: 'FinOps_certificate-nrw64kyd5cqu-1738071659.pdf',
   },
   {
@@ -278,7 +278,7 @@ export const CERTIFICATES: CvItem[] = [
     begin: '',
     end: '2011-08-31',
     description: '',
-    thumbnail: 'ETS_TOEFL_ITP.png',
+    thumbnail: 'ETS_TOEFL_ITP.svg',
     attachment: 'LTS_TOEFL ITP-Zertifikat_2011.pdf',
   },
 ];
@@ -356,7 +356,7 @@ export const PROJECTS: CvItem[] = [
     description: 'This project aims to offer a simple overview website for different links.',
     tags: ['React', 'Javascript', 'GitHub Actions', 'CSS', 'JetBrains WebStorm', 'AWS', 'S3', 'CloudFront', 'yarn', 'npm'],
     link: 'https://github.com/StegSchreck/uberpage',
-    thumbnail: 'UberPage_kompakt.png',
+    thumbnail: 'UberPage_kompakt.svg',
   },
   {
     title: 'Beat the Host',
@@ -377,7 +377,7 @@ export const PROJECTS: CvItem[] = [
       'The CSV is created in a format to be imported to Portfolio Performance.',
     tags: ['Python', 'Git', 'Selenium', 'Beautifulsoup', 'CSV', 'pip'],
     link: 'https://github.com/StegSchreck/PP-Auxmoney-Parser',
-    thumbnail: 'PP-Auxmoney-Parser.png',
+    thumbnail: 'PP-Auxmoney-Parser.svg',
   },
   {
     title: 'IS24 Price Per Area',
@@ -414,7 +414,7 @@ export const PROJECTS: CvItem[] = [
       'We formed a two-man team for developing this project.',
     tags: ['Python', 'Django', 'Git', 'Selenium', 'Beautifulsoup', 'TDD', 'Docker'],
     link: 'https://www.ofmhelper.de/',
-    thumbnail: 'OFM_Helper.png',
+    thumbnail: 'OFM_Helper.svg',
   },
   {
     title: 'GoOLAP.info',
@@ -510,7 +510,7 @@ export const VOLUNTEERING: CvItem[] = [
     end: '2015',
     description: 'Technical supervisor for event setup and time measurements',
     link: 'https://www.concept2.de/indoor-rowers/indoor-regatten/dirm',
-    thumbnail: 'Concept2_DIRS.png',
+    thumbnail: 'Concept2_DIRS.svg',
   },
   {
     title: 'Ruder-Bundesliga & Rowing Champions League',
@@ -555,7 +555,7 @@ export const VOLUNTEERING: CvItem[] = [
     end: '2014-08',
     description: '',
     link: 'https://www.worldrowing.com/',
-    thumbnail: 'FISA_JWM_2014.png',
+    thumbnail: 'FISA_JWM_2014.svg',
   },
   {
     title: 'Hertha BSC',
@@ -597,8 +597,8 @@ export const VOLUNTEERING: CvItem[] = [
   {
     title: 'ULEB Euroleague Final Four 2009 Berlin',
     subtitle: 'Team delegate',
-    begin: '2009-05',
-    end: '2009-04',
+    begin: '2009-04',
+    end: '2009-05',
     description: 'Team delegate of a basketeball team of Montepaschi Siena, Italy',
     link: 'https://www.euroleague.net/',
     thumbnail: 'ULEB_FinalFour_2009.png',

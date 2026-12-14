@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" viewBox="0 0 1000 800" width="250" height="200" xmlns="http://www.w3.org/2000/svg">
+<path transform="translate(0,400)" d="m0 0h1e3v400h-1e3z" fill="#4B87EB"/>
+<path transform="translate(383,492)" d="m0 0h23l24 2 13 4 10 6 7 9 4 10 1 5 1 16v148l-8 5-17 8-3-1-1-94h-81l-1 82-3 3-22 10-3-1v-171l3-14 6-10 8-8 10-5 13-3z" fill="#FEFEFE"/>
+<path transform="translate(126,493)" d="m0 0h78l12 2 12 5 8 6 6 9 4 13v63l-2 12-5 10-7 8-12 6-14 3h-68v62l-3 3-21 10-3-1-1-52v-149l4-5 8-4z" fill="#FEFEFE"/>
+<path transform="translate(619,492)" d="m0 0h18l26 2 13 4 8 5 8 9 4 9 2 10v25l-8 5-15 7h-4l-1-30-3-11-5-5-6-3h-52l-8 3-5 6-2 7v120l2 10 5 6 9 3h50l8-4h2l2-4 3-9 1-48h-47l-1-2 3-7 8-15 1-1 61-1 2 2v75l-2 12-6 12-8 8-12 5-16 3h-52l-15-3-12-6-7-7-4-8-3-12-1-7-1-37 1-90 4-13 4-7 5-6 11-7 10-3 7-1z" fill="#FEFEFE"/>
+<path transform="translate(829,492)" d="m0 0h63l2 2-5 13-5 10-2 1h-61v65l72 1 1 2-9 20-4 3h-60l1 65 93 1 1 5-8 17-4 3h-111l-1-8v-190l6-5 10-4z" fill="#FEFEFE"/>
+<path transform="translate(139,518)" d="m0 0h65l7 3 6 8 2 8v51l-3 9-7 6-8 2h-60l-3-1v-85z" fill="#4B87EB"/>
+<path transform="translate(391,517)" d="m0 0h15l16 1 7 3 5 5 3 6 1 5v46l-3 1h-79l-1-1v-48l3-9 7-6 6-2z" fill="#4B87EB"/>
+<path transform="translate(339,113)" d="m0 0h64l19 2 8 3 5 3 7 10 2 8v32l-1 10-6 10-5 4h-3v2l10 1 13 4 7 6 5 10 1 5v40l-3 9-7 8-8 4-11 2-50 1h-42l-7-1-1-69v-102zm2 4v79h79l10-3 7-7 3-7v-40l-3-8-4-6-7-5-6-2-8-1zm0 82v84h95l13-3 8-7 4-10 1-10v-14l-1-15-4-12-4-5-7-4-15-3-12-1z" fill="#4B87EB"/>
+<path transform="translate(779,113)" d="m0 0h71l15 2 10 5 6 7 5 11 2 15v18l-2 18-4 9-5 7h-2v2l-2 1 18 4 9 5 6 8 4 11v50l-3-1-1-39-2-15-4-8-6-5-8-3-16-3-89-1v74h-4v-171zm2 4v91h86l6-4 5-6 4-10 2-12v-28l-2-11-4-8-4-5-9-5-11-2z" fill="#4B87EB"/>
+<path transform="translate(572,113)" d="m0 0h104v4h-104l-1 79h70l11 1v2l-80 1v83h104l1 3-59 1h-41l-8-1-1-1v-170z" fill="#4B87EB"/>
+<path transform="translate(97,113)" d="m0 0h2l1 130 2 15 4 10 7 8 8 4 13 4 14 2h27l21-4 12-6 8-9 3-7 1-5 1-142 4 1v138l-2 11-6 10-7 7-10 5-17 4-7 1h-33l-16-3-10-4-9-6-7-10-4-11-1-12v-129z" fill="#4B87EB"/>
+</svg>
