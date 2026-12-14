@@ -1,9 +1,9 @@
-import { Component, OnInit, HostListener, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
-import { CvItemService } from '../cv-item/cv-item.service';
-import { LocalizationService } from '../l10n/l10n.service';
+import { CvItemService, GeneralData } from '../cv-item/cv-item.service';
+import { LocalizationService, LocalizationData } from '../l10n/l10n.service';
 import { MaterialModule } from '../material/material.module';
 import { PrintComponent } from '../print/print.component';
 
@@ -15,19 +15,21 @@ import { PrintComponent } from '../print/print.component';
     imports: [CommonModule, RouterModule, MaterialModule, PrintComponent]
 })
 export class HeaderComponent implements OnInit {
-  public l10n;
-  public generalData;
-  public windowWidth;
-  public navLinks;
+  public l10n!: LocalizationData;
+  public generalData!: GeneralData;
+  public windowWidth!: number;
+  public navLinks: { label: string; location: string; icon: string }[] = [];
 
   private cvItemService = inject(CvItemService);
   private localizationService = inject(LocalizationService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor() {
     this.localizationService.languageChanged.subscribe(data => {
       this.l10n = data;
       this.generalData = this.cvItemService.getGeneralData();
       this.setNavLinks();
+      this.changeDetectorRef.markForCheck();
     });
   }
 
@@ -39,8 +41,8 @@ export class HeaderComponent implements OnInit {
   }
 
   @HostListener('window:resize', ['$event'])
-  onResize(event) {
-    this.windowWidth = event.target.innerWidth;
+  onResize(event: Event) {
+    this.windowWidth = (event.target as Window).innerWidth;
   }
 
   private setNavLinks() {

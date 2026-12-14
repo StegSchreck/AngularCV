@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 
 import { FEATURE_TOGGLES } from './feature-toggles.data';
 
+export type FeatureToggles = typeof FEATURE_TOGGLES;
+
 @Injectable()
 export class FeatureToggleService {
 

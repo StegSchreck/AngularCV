@@ -1,6 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CvItemService } from '../cv-item/cv-item.service';
-import { LocalizationService } from '../l10n/l10n.service';
+import { LocalizationService, LocalizationData } from '../l10n/l10n.service';
 import { CvItem } from '../cv-item/cv-item';
 import { MaterialModule } from '../material/material.module';
 import { CvItemComponent } from '../cv-item/cv-item.component';
@@ -13,16 +13,18 @@ import { CvItemComponent } from '../cv-item/cv-item.component';
     imports: [MaterialModule, CvItemComponent]
 })
 export class VolunteeringComponent implements OnInit {
-  public l10n;
-  public volunteerItems: CvItem[];
+  public l10n!: LocalizationData;
+  public volunteerItems: CvItem[] = [];
 
   private cvItemService = inject(CvItemService);
   private localizationService = inject(LocalizationService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor() {
     this.localizationService.languageChanged.subscribe((data) => {
       this.l10n = data;
       this.getItems();
+      this.changeDetectorRef.markForCheck();
     });
   }
 
@@ -31,7 +33,7 @@ export class VolunteeringComponent implements OnInit {
   }
 
   private getItems(): void {
-    this.cvItemService.getVolunteerItems().then(items => this.volunteerItems = items);
+    this.volunteerItems = this.cvItemService.getVolunteerItems();
   }
 
   ngOnInit() {

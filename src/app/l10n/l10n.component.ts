@@ -1,6 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { LocalizationService } from './l10n.service';
-import { FeatureToggleService } from '../feature-toggle/feature-toggle.service';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { LocalizationService, LocalizationData } from './l10n.service';
+import { FeatureToggleService, FeatureToggles } from '../feature-toggle/feature-toggle.service';
 import { MaterialModule } from '../material/material.module';
 import { L10N } from './l10n.data';
 
@@ -12,16 +12,18 @@ import { L10N } from './l10n.data';
     imports: [MaterialModule]
 })
 export class LocalizationComponent implements OnInit {
-    public l10n;
-    public featureToggles;
+    public l10n!: LocalizationData;
+    public featureToggles!: FeatureToggles;
     public l10n_languages: { id: string, name: string }[] = [];
 
     private localizationService = inject(LocalizationService);
     private featureToggleService = inject(FeatureToggleService);
+    private changeDetectorRef = inject(ChangeDetectorRef);
 
     constructor() {
         this.localizationService.languageChanged.subscribe((data) => {
             this.l10n = data;
+            this.changeDetectorRef.markForCheck();
         });
     }
 
@@ -32,13 +34,11 @@ export class LocalizationComponent implements OnInit {
     }
 
     private getLanguages(): void {
-        for (const lang in L10N) {
-            if (L10N.hasOwnProperty(lang)) {
-                this.l10n_languages.push({
-                    id: lang,
-                    name: L10N[lang].language_name,
-                });
-            }
+        for (const lang of Object.keys(L10N) as (keyof typeof L10N)[]) {
+            this.l10n_languages.push({
+                id: lang,
+                name: L10N[lang].language_name,
+            });
         }
     }
 

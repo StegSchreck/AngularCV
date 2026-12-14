@@ -1,6 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CvItemService } from '../cv-item/cv-item.service';
-import { LocalizationService } from '../l10n/l10n.service';
+import { LocalizationService, LocalizationData } from '../l10n/l10n.service';
 import { CvItem } from '../cv-item/cv-item';
 import { MaterialModule } from '../material/material.module';
 import { CvItemComponent } from '../cv-item/cv-item.component';
@@ -13,17 +13,19 @@ import { CvItemComponent } from '../cv-item/cv-item.component';
     imports: [MaterialModule, CvItemComponent]
 })
 export class PublicationsComponent implements OnInit {
-  public l10n;
-  public publicationItems: CvItem[];
-  public talkItems: CvItem[];
+  public l10n!: LocalizationData;
+  public publicationItems: CvItem[] = [];
+  public talkItems: CvItem[] = [];
 
   private cvItemService = inject(CvItemService);
   private localizationService = inject(LocalizationService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor() {
     this.localizationService.languageChanged.subscribe((data) => {
       this.l10n = data;
       this.getItems();
+      this.changeDetectorRef.markForCheck();
     });
   }
 
@@ -32,8 +34,8 @@ export class PublicationsComponent implements OnInit {
   }
 
   private getItems(): void {
-    this.cvItemService.getPublicationItems().then(items => this.publicationItems = items);
-    this.cvItemService.getTalkItems().then(items => this.talkItems = items);
+    this.publicationItems = this.cvItemService.getPublicationItems();
+    this.talkItems = this.cvItemService.getTalkItems();
   }
 
   ngOnInit() {

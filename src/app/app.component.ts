@@ -1,9 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 
-import { CvItemService } from './cv-item/cv-item.service';
-import { LocalizationService } from './l10n/l10n.service';
+import { CvItemService, GeneralData } from './cv-item/cv-item.service';
+import { LocalizationService, LocalizationData } from './l10n/l10n.service';
 import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { PrintLayoutComponent } from './print/print-layout.component';
@@ -16,18 +16,20 @@ import { PrintLayoutComponent } from './print/print-layout.component';
   imports: [HeaderComponent, FooterComponent, PrintLayoutComponent, RouterModule]
 })
 export class AppComponent implements OnInit {
-  public l10n;
-  public generalData;
+  public l10n!: LocalizationData;
+  public generalData!: GeneralData;
 
   private cvItemService = inject(CvItemService);
   private localizationService = inject(LocalizationService);
   private titleService = inject(Title);
   private metaService = inject(Meta);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor() {
     this.localizationService.languageChanged.subscribe(data => {
       this.l10n = data;
       this.loadData();
+      this.changeDetectorRef.markForCheck();
     });
   }
 

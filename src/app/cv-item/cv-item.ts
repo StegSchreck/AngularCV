@@ -1,6 +1,6 @@
 export class CvItem {
-  title: string;
-  subtitle: string;
+  title!: string;
+  subtitle!: string;
   begin?: string;
   end?: string;
   description?: string;

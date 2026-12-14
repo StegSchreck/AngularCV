@@ -1,5 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { LocalizationService } from '../l10n/l10n.service';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { LocalizationService, LocalizationData } from '../l10n/l10n.service';
 import packageJson from '../../../package.json';
 import { MaterialModule } from '../material/material.module';
 
@@ -11,13 +11,17 @@ import { MaterialModule } from '../material/material.module';
     imports: [MaterialModule]
 })
 export class AboutComponent implements OnInit {
-  public l10n;
+  public l10n!: LocalizationData;
   public appVersion: string = packageJson.version;
 
   private localizationService = inject(LocalizationService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor() {
-    this.localizationService.languageChanged.subscribe((data) => { this.l10n = data; });
+    this.localizationService.languageChanged.subscribe((data) => {
+      this.l10n = data;
+      this.changeDetectorRef.markForCheck();
+    });
   }
 
   private getLocalization(): void {

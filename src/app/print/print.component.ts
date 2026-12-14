@@ -1,6 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { LocalizationService } from '../l10n/l10n.service';
-import { FeatureToggleService } from '../feature-toggle/feature-toggle.service';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { LocalizationService, LocalizationData } from '../l10n/l10n.service';
+import { FeatureToggleService, FeatureToggles } from '../feature-toggle/feature-toggle.service';
 import { MaterialModule } from '../material/material.module';
 
 @Component({
@@ -11,15 +11,17 @@ import { MaterialModule } from '../material/material.module';
     imports: [MaterialModule]
 })
 export class PrintComponent implements OnInit {
-  public l10n;
-  public featureToggles;
+  public l10n!: LocalizationData;
+  public featureToggles!: FeatureToggles;
 
   private localizationService = inject(LocalizationService);
   private featureToggleService = inject(FeatureToggleService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor() {
     this.localizationService.languageChanged.subscribe((data) => {
       this.l10n = data;
+      this.changeDetectorRef.markForCheck();
     });
   }
 

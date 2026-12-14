@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { NgZone, provideZoneChangeDetection } from '@angular/core';
 
 import { MaterialModule } from '../material/material.module';
 import { LocalizationService } from '../l10n/l10n.service';
@@ -15,7 +16,7 @@ describe('OverviewComponent', () => {
     TestBed.configureTestingModule({
       imports: [ MaterialModule, OverviewComponent ],
       declarations: [],
-      providers: [ CvItemService, FeatureToggleService, LocalizationService ],
+      providers: [ provideZoneChangeDetection(), CvItemService, FeatureToggleService, LocalizationService ],
     })
     .compileComponents();
   }));
@@ -28,5 +29,20 @@ describe('OverviewComponent', () => {
 
   it('should be created', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('updates the rendered language immediately when the change originates outside Angular', async () => {
+    const localizationService = TestBed.inject(LocalizationService);
+    const ngZone = TestBed.inject(NgZone);
+
+    fixture.autoDetectChanges();
+    localizationService.change('EN');
+    await fixture.whenStable();
+    expect(fixture.nativeElement.textContent).toContain('Overview');
+
+    ngZone.runOutsideAngular(() => localizationService.change('DE'));
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.textContent).toContain('Überblick');
   });
 });

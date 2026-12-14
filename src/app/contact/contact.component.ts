@@ -1,8 +1,8 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 
-import { LocalizationService } from '../l10n/l10n.service';
-import { FeatureToggleService } from '../feature-toggle/feature-toggle.service';
-import { CvItemService } from '../cv-item/cv-item.service';
+import { LocalizationService, LocalizationData } from '../l10n/l10n.service';
+import { FeatureToggleService, FeatureToggles } from '../feature-toggle/feature-toggle.service';
+import { CvItemService, ContactData } from '../cv-item/cv-item.service';
 import { MaterialModule } from '../material/material.module';
 import { AboutComponent } from '../about/about.component';
 
@@ -14,18 +14,20 @@ import { AboutComponent } from '../about/about.component';
     imports: [MaterialModule, AboutComponent]
 })
 export class ContactComponent implements OnInit {
-  public l10n;
-  public featureToggles;
-  public contactItems;
+  public l10n!: LocalizationData;
+  public featureToggles!: FeatureToggles;
+  public contactItems?: ContactData;
 
   private localizationService = inject(LocalizationService);
   private featureToggleService = inject(FeatureToggleService);
   private cvItemService = inject(CvItemService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   constructor() {
     this.localizationService.languageChanged.subscribe((data) => {
       this.l10n = data;
       this.getItems();
+      this.changeDetectorRef.markForCheck();
     });
   }
 
@@ -38,9 +40,7 @@ export class ContactComponent implements OnInit {
   }
 
   private getItems(): void {
-    this.cvItemService
-      .getContactItems()
-      .then(items => this.contactItems = items);
+    this.contactItems = this.cvItemService.getContactItems();
   }
 
   ngOnInit() {

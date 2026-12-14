@@ -2,11 +2,17 @@ import { Injectable, inject } from '@angular/core';
 
 import { CvItem } from './cv-item';
 import { DATA } from './data/cv-items.data';
-import { FeatureToggleService } from '../feature-toggle/feature-toggle.service';
+import { FeatureToggleService, FeatureToggles } from '../feature-toggle/feature-toggle.service';
+
+export type CvData = typeof DATA['EN'];
+export type GeneralData = CvData['GENERAL'];
+export type LanguageItem = CvData['LANGUAGES'][number];
+export type ContactData = CvData['CONTACT'];
+export type InterestItem = CvData['INTERESTS'][number];
 
 @Injectable()
 export class CvItemService {
-  public featureToggles;
+  public featureToggles!: FeatureToggles;
 
   private featureToggleService = inject(FeatureToggleService);
 
@@ -18,59 +24,62 @@ export class CvItemService {
     this.featureToggles = this.featureToggleService.getFeatureToggles();
   }
 
-  getGeneralData() {
+  getGeneralData(): GeneralData {
     return this.getDefault().GENERAL;
   }
 
-  getCvItems(): Promise<CvItem[]> {
-    return Promise.resolve(this.getDefault().CVITEMS);
+  getCvItems(): CvItem[] {
+    return this.getDefault().CVITEMS;
   }
 
-  getEducationItems(): Promise<CvItem[]> {
-    return Promise.resolve(this.getDefault().EDUCATION);
+  getEducationItems(): CvItem[] {
+    return this.getDefault().EDUCATION;
   }
 
-  getCertificationItems(): Promise<CvItem[]> {
-    return Promise.resolve(this.getDefault().CERTIFICATES);
+  getCertificationItems(): CvItem[] {
+    return this.getDefault().CERTIFICATES;
   }
 
-  getProjectItems(): Promise<CvItem[]> {
-    return Promise.resolve(this.getDefault().PROJECTS);
+  getProjectItems(): CvItem[] {
+    return this.getDefault().PROJECTS;
   }
 
-  getVolunteerItems(): Promise<CvItem[]> {
-    return Promise.resolve(this.getDefault().VOLUNTEERING);
+  getVolunteerItems(): CvItem[] {
+    return this.getDefault().VOLUNTEERING;
   }
 
-  getLanguageItems() {
-    return Promise.resolve(this.getDefault().LANGUAGES);
+  getLanguageItems(): LanguageItem[] {
+    return this.getDefault().LANGUAGES;
   }
 
-  getContactItems() {
-    return Promise.resolve(this.getDefault().CONTACT);
+  getContactItems(): ContactData {
+    return this.getDefault().CONTACT;
   }
 
-  getInterestItems() {
-    return Promise.resolve(this.getDefault().INTERESTS);
+  getInterestItems(): InterestItem[] {
+    return this.getDefault().INTERESTS;
   }
 
-  getPublicationItems(): Promise<CvItem[]>  {
-    return Promise.resolve(this.getDefault().PUBLICATIONS);
+  getPublicationItems(): CvItem[] {
+    return this.getDefault().PUBLICATIONS;
   }
 
-  getTalkItems(): Promise<CvItem[]>  {
-    return Promise.resolve(this.getDefault().TALKS);
+  getTalkItems(): CvItem[] {
+    return this.getDefault().TALKS;
   }
 
-  public getDefault() {
+  public getDefault(): CvData {
     let language = this.featureToggles.default_language;
     try {
-      const stored_language = JSON.parse(localStorage.getItem('l10n')).language;
-      if (DATA.hasOwnProperty(stored_language)) {
-        language = stored_language;
+      const stored = localStorage.getItem('l10n');
+      if (stored) {
+        const stored_language = JSON.parse(stored).language;
+        if (Object.prototype.hasOwnProperty.call(DATA, stored_language)) {
+          language = stored_language;
+        }
       }
     } catch (err) { }
-    return DATA[language];
+    return (DATA as Record<string, CvData>)[language];
   }
 
   private handleError(error: any): Promise<any> {
